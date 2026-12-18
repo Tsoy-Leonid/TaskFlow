@@ -5,7 +5,6 @@ A local educational website built with Python 3.10+ standard library and SQLite.
 ## Run
 
 ```bash
-cd TaskFlow_Project
 python main.py
 ```
 
