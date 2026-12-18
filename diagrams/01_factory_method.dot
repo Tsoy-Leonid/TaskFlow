@@ -1,0 +1,14 @@
+digraph Factory {
+ graph [rankdir=TB bgcolor=white splines=ortho nodesep=0.5 ranksep=0.6 pad=0.25];
+ node [shape=record style="rounded,filled" fillcolor="#eaf1fc" color="#4e6e99" fontname="DejaVu Sans" fontsize=12 margin=0.14];
+ edge [color="#536e93" fontname="DejaVu Sans" fontsize=10 arrowsize=0.8];
+ factory [label="{«abstract» TaskFactory|+ create(title, details, due, project): TaskDraft}"];
+ std [label="{StandardTaskFactory|+ create(...): TaskDraft}"];
+ urgent [label="{UrgentTaskFactory|+ create(...): TaskDraft}"];
+ draft [label="{TaskDraft|+ title: str\l+ priority: int\l+ kind: str\l+ project_id: int\l}"];
+ service [label="{TaskFlowService|+ create_task(...)}" fillcolor="#e9f9ef"];
+ {rank=same;std;urgent}
+ std -> factory [arrowhead=empty]; urgent -> factory [arrowhead=empty];
+ service -> factory [style=dashed label="uses"];
+ factory -> draft [style=dashed label="returns"];
+}

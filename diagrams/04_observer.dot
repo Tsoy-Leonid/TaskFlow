@@ -1,0 +1,14 @@
+digraph Observer {
+ graph [rankdir=LR bgcolor=white splines=polyline nodesep=.55 ranksep=.65 pad=.25];
+ node [shape=record style="rounded,filled" fillcolor="#eaf1fc" color="#4e6e99" fontname="DejaVu Sans" fontsize=12 margin=.13];
+ edge [color="#536e93" fontname="DejaVu Sans" fontsize=10];
+ service [label="{TaskFlowService|+ create_task()\l+ complete_task()\l+ delete_task()\l}" fillcolor="#e9f9ef"];
+ publisher [label="{TaskEventPublisher|- _subscribers: list\l|+ subscribe()\l+ unsubscribe()\l+ publish()\l}"];
+ observer [label="{«interface» EventObserver|+ update(user, task, event, detail)}"];
+ audit [label="{ActivityObserver|+ update(...)}"];
+ notification [label="{NotificationObserver|+ update(...)}"];
+ service -> publisher [label="publish(event)"];
+ publisher -> observer [label="notifies 0..*"];
+ audit -> observer [arrowhead=empty];
+ notification -> observer [arrowhead=empty];
+}

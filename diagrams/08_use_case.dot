@@ -1,0 +1,23 @@
+digraph UseCase {
+  graph [label="TaskFlow — UML Use Case Diagram",labelloc=t,fontsize=20,fontname="DejaVu Sans",bgcolor="white",pad="0.35",ranksep=0.8,nodesep=0.48]
+  node [fontname="DejaVu Sans",fontsize=12,color="#294c71"]
+  edge [color="#475a72",fontname="DejaVu Sans"]
+  student [label="Student",shape=plaintext,fontsize=17]
+  subgraph cluster_app {
+    label="TaskFlow application"; labeljust=l; style="rounded,filled"; fillcolor="#edf3f8"; color="#7b99b9"; fontsize=15;
+    create [label="Create task",shape=ellipse,style=filled,fillcolor="white"]
+    complete [label="Complete task",shape=ellipse,style=filled,fillcolor="white"]
+    remove [label="Delete task",shape=ellipse,style=filled,fillcolor="white"]
+    view [label="View tasks",shape=ellipse,style=filled,fillcolor="white"]
+    sort [label="Sort and filter",shape=ellipse,style=filled,fillcolor="white"]
+    history [label="View activity and\nnotifications",shape=ellipse,style=filled,fillcolor="white"]
+    {rank=same; create; complete; remove}
+    {rank=same; view; sort; history}
+  }
+  student -> create [arrowhead=none]
+  student -> complete [arrowhead=none]
+  student -> remove [arrowhead=none]
+  student -> view [arrowhead=none]
+  student -> history [arrowhead=none]
+  sort -> view [label="<<extend>>",style=dashed,arrowhead=vee]
+}

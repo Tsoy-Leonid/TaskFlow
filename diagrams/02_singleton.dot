@@ -1,0 +1,10 @@
+digraph Singleton {
+ graph [rankdir=LR bgcolor=white splines=polyline nodesep=.5 pad=.25];
+ node [shape=record style="rounded,filled" fillcolor="#eaf1fc" color="#4e6e99" fontname="DejaVu Sans" fontsize=12 margin=.15];
+ edge [color="#536e93" fontname="DejaVu Sans" fontsize=10];
+ manager [label="{DatabaseManager «Singleton»|- _instance: DatabaseManager\l- _lock: Lock\l+ path: str\l|+ __new__(path)\l+ connect()\l+ initialize()\l}"];
+ repo [label="{TaskRepository|- db: DatabaseManager\l|+ create_task()\l+ list_tasks()\l+ complete_task()\l+ delete_task()\l}"];
+ app [label="{Application bootstrap|+ create_application()}" fillcolor="#e9f9ef"];
+ app -> manager [label="gets one instance"];
+ repo -> manager [label="uses"];
+}

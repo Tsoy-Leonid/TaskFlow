@@ -1,0 +1,16 @@
+digraph ER {
+ graph [rankdir=LR bgcolor=white splines=polyline nodesep=.7 ranksep=1 pad=.3];
+ node [shape=record style="rounded,filled" fillcolor="#e8f0fc" color="#456993" fontname="DejaVu Sans" fontsize=12 margin=.13];
+ edge [color="#567397" fontname="DejaVu Sans" fontsize=10 dir=none];
+ users [label="{users|PK id : INTEGER\ldisplay_name : TEXT\l}" fillcolor="#dcf0e5"];
+ projects [label="{projects|PK id : INTEGER\lFK owner_id → users.id\lname : TEXT\l}"];
+ tasks [label="{tasks|PK id : INTEGER\lFK owner_id → users.id\lFK project_id → projects.id\ltitle : TEXT\ldescription : TEXT\ldue_date : TEXT\lpriority : INTEGER\lkind : TEXT\lstatus : TEXT\lcreated_at : TEXT\lcompleted_at : TEXT\l}"];
+ notifications [label="{notifications|PK id : INTEGER\lFK user_id → users.id\lmessage : TEXT\lcreated_at : TEXT\lis_read : INTEGER\l}"];
+ activity [label="{activity_logs|PK id : INTEGER\lFK user_id → users.id\lFK task_id → tasks.id (nullable)\levent_type : TEXT\ldetails : TEXT\lcreated_at : TEXT\l}"];
+ users -> projects [label="1 to many"];
+ users -> tasks [label="1 to many"];
+ users -> notifications [label="1 to many"];
+ users -> activity [label="1 to many"];
+ projects -> tasks [label="1 to many"];
+ tasks -> activity [label="1 to many (optional)"];
+}

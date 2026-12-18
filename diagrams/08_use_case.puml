@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+actor "Student (demo user)" as Student
+rectangle TaskFlow {
+ usecase "Create task" as U1
+ usecase "List / filter tasks" as U2
+ usecase "Sort tasks" as U3
+ usecase "Complete task" as U4
+ usecase "Delete task" as U5
+ usecase "Read notifications" as U6
+}
+Student --> U1
+Student --> U2
+Student --> U3
+Student --> U4
+Student --> U5
+Student --> U6
+@enduml

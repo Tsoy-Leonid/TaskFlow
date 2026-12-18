@@ -1,0 +1,12 @@
+digraph Strategy {
+ graph [rankdir=TB bgcolor=white splines=polyline nodesep=.5 ranksep=.55 pad=.25];
+ node [shape=record style="rounded,filled" fillcolor="#eaf1fc" color="#4e6e99" fontname="DejaVu Sans" fontsize=12 margin=.15];
+ edge [color="#536e93" fontname="DejaVu Sans" fontsize=10];
+ context [label="{TaskFlowService|+ list_tasks(status, sort)}" fillcolor="#e9f9ef"];
+ strat [label="{«interface» SortStrategy|+ order(tasks): list}"];
+ deadline [label="{DeadlineSortStrategy|+ order(tasks): list}"];
+ priority [label="{PrioritySortStrategy|+ order(tasks): list}"];
+ context -> strat [style=dashed label="chooses"];
+ deadline -> strat [arrowhead=empty]; priority -> strat [arrowhead=empty];
+ {rank=same;deadline;priority}
+}

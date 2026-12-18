@@ -1,0 +1,37 @@
+@startuml
+title TaskFlow: Create an urgent task
+actor Student
+boundary "Local Web UI" as UI
+control "TaskFlowService" as Service
+control "UrgentTaskFactory" as Factory
+entity "TaskRepository" as Repo
+database SQLite as DB
+control "TaskEventPublisher" as Event
+control "ActivityObserver" as Audit
+control "NotificationObserver" as Notice
+control "ConsoleNotifierAdapter" as Adapter
+participant "LegacyConsoleGateway" as Legacy
+Student -> UI : Enter task and click Create
+UI -> Service : create_task(..., kind="urgent")
+Service -> Repo : project_belongs_to(owner, project)
+Repo -> DB : SELECT project (parameterized)
+DB --> Repo : found
+Repo --> Service : True
+Service -> Factory : create(title, details, date, project)
+Factory --> Service : TaskDraft(priority=1)
+Service -> Repo : create_task(owner, draft)
+Repo -> DB : INSERT task (parameterized)
+DB --> Repo : task_id
+Repo --> Service : task_id
+Service -> Event : publish("created", task_id)
+Event -> Audit : update(event)
+Audit -> Repo : add_activity(...)
+Repo -> DB : INSERT activity_logs
+Event -> Notice : update(event)
+Notice -> Repo : add_notification(...)
+Repo -> DB : INSERT notifications
+Notice -> Adapter : notify(owner, message)
+Adapter -> Legacy : send_message("user-1", message)
+Service --> UI : task_id
+UI --> Student : Redirect to task list
+@enduml

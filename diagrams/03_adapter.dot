@@ -1,0 +1,12 @@
+digraph Adapter {
+ graph [rankdir=LR bgcolor=white splines=polyline nodesep=.5 pad=.25];
+ node [shape=record style="rounded,filled" fillcolor="#eaf1fc" color="#4e6e99" fontname="DejaVu Sans" fontsize=12 margin=.16];
+ edge [color="#536e93" fontname="DejaVu Sans" fontsize=10];
+ observer [label="{NotificationObserver|+ update(...)}" fillcolor="#e9f9ef"];
+ iface [label="{«interface» Notifier|+ notify(user_id, message)}"];
+ adapter [label="{ConsoleNotifierAdapter|+ notify(user_id, message)}"];
+ legacy [label="{LegacyConsoleGateway|+ send_message(recipient_code, payload)}"];
+ observer -> iface [label="calls"];
+ adapter -> iface [arrowhead=empty label="implements"];
+ adapter -> legacy [label="translates & delegates"];
+}
