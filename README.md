@@ -66,13 +66,3 @@ This is a **local single-user demo**, with no authentication, account switching,
 - `diagrams/12_tests_and_coverage.png`: visually rendered true test logs (original text under `reports/`).
 
 **Before submission:** enter real group, student names/IDs, date and team contributions, and verify instructor's rules about AI assistance and SAST checkpoints.
-
-## Final submission documents
-
-- `TaskFlow_Полная_работа_по_шаблону_РУ.docx`: fully populated Russian technical specification, with four use cases, five patterns with class diagrams, SQL schema/data dictionary, test evidence, risk analysis, team placeholders, and an AI usage disclosure.
-- `TaskFlow_Complete_Technical_Specification_EN.docx`: English version suitable for the source-language course template.
-- `TaskFlow_Защита_и_словарь_терминов.docx`: defence speech, glossary and likely questions.
-- `diagrams/10_browser_desktop.png` and `diagrams/11_browser_mobile.png`: screenshots of *actual generated HTML rendered in Chromium* with temporary example records, not screenshots of a remote deployed server.
-- `diagrams/12_tests_and_coverage.png`: visually rendered true test logs (original text under `reports/`).
-
-**Before submission:** enter real group, student names/IDs, date and team contributions, and verify instructor's rules about AI assistance and SAST checkpoints.
