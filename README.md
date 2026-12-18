@@ -22,11 +22,7 @@ Coverage is optional and requires `coverage` (it is not an application dependenc
 
 ## SAST (limited educational baseline)
 
-```bash
-python tools/sast_check.py taskflow main.py
-```
-
-`reports/sast_scan1.txt` and `reports/sast_scan2.txt` contain two actual runs of a small local AST checker, and the exact pre-fix file is retained under `reports/snapshots/`. This scanner checks only explicitly documented anti-patterns: it is **not** equivalent to Bandit, Semgrep or a full security audit. Use an established SAST tool for production.
+The original educational project used a small local AST checker. Its source and raw scan reports are not included in this repository, so the original scans cannot be reproduced from this checkout alone. The checker is not equivalent to Bandit, Semgrep or a full security audit.
 
 ## Features
 
@@ -54,15 +50,13 @@ This is a **local single-user demo**, with no authentication, account switching,
 - `seed.sql`: demo user and projects
 - `tests/`: unittest tests
 - `diagrams/`: UML-like architecture and ER figures
-- `reports/`: coverage and SAST evidence
-- `tools/`: limited AST security checker
+- `documents/`: Russian and English technical specifications
 
 ## Final submission documents
 
-- `TaskFlow_Полная_работа_по_шаблону_РУ.docx`: fully populated Russian technical specification, with four use cases, five patterns with class diagrams, SQL schema/data dictionary, test evidence, risk analysis, team placeholders, and an AI usage disclosure.
-- `TaskFlow_Complete_Technical_Specification_EN.docx`: English version suitable for the source-language course template.
-- `TaskFlow_Защита_и_словарь_терминов.docx`: defence speech, glossary and likely questions.
+- [TaskFlow_RU.docx](documents/TaskFlow_RU.docx): fully populated Russian technical specification, with four use cases, five patterns with class diagrams, SQL schema/data dictionary, test evidence, risk analysis, team placeholders, and an AI usage disclosure.
+- [TaskFlow_Technical_Specification_EN.docx](documents/TaskFlow_Technical_Specification_EN.docx): English version suitable for the source-language course template.
 - `diagrams/10_browser_desktop.png` and `diagrams/11_browser_mobile.png`: screenshots of *actual generated HTML rendered in Chromium* with temporary example records, not screenshots of a remote deployed server.
-- `diagrams/12_tests_and_coverage.png`: visually rendered true test logs (original text under `reports/`).
+- `diagrams/12_tests_and_coverage.png`: rendered test and coverage evidence (raw logs are not included in this repository).
 
 **Before submission:** enter real group, student names/IDs, date and team contributions, and verify instructor's rules about AI assistance and SAST checkpoints.
