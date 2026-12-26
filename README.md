@@ -2,6 +2,17 @@
 
 A local educational website built with Python 3.10+ standard library and SQLite. No external runtime dependencies.
 
+## 🎥 Project Defense Video
+
+The final project defense demonstrates the application architecture, five design patterns, SQLite database integration, automated testing and live application functionality.
+
+**Student:** Leonid Tsoy  
+**Group:** SIS2411 CS  
+**University:** IITU  
+**Duration:** 6:57
+
+[▶ Download Project Defense Video (MP4)](./TaskFlow_Defense.mp4?raw=true)
+
 ## Run
 
 ```bash
